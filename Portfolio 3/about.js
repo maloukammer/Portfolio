@@ -11,10 +11,61 @@ const ABOUT_TEXTS = {
   ]
 };
 
+const ABOUT_DETAILS = {
+  de: {
+    languagesTitle: "Sprachen",
+    languagesLabel: "Sprachen",
+    languages: [
+      ["Schweizerdeutsch", "Muttersprache"],
+      ["Deutsch", "Muttersprache"],
+      ["Englisch", "B2 First"],
+      ["Französisch", "B1"]
+    ],
+    softwareTitle: "Software",
+    softwareLabel: "Software",
+    software: [
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Adobe Lightroom Classic",
+      "Adobe After Effects",
+      "Cavalry",
+      "Glyphs",
+      "Figma",
+      "Visual Studio Code"
+    ]
+  },
+  en: {
+    languagesTitle: "Languages",
+    languagesLabel: "Languages",
+    languages: [
+      ["Swiss German", "Native language"],
+      ["German", "Native language"],
+      ["English", "B2 First"],
+      ["French", "B1"]
+    ],
+    softwareTitle: "Software",
+    softwareLabel: "Software",
+    software: [
+      "Adobe InDesign",
+      "Adobe Photoshop",
+      "Adobe Illustrator",
+      "Adobe Lightroom Classic",
+      "Adobe After Effects",
+      "Cavalry",
+      "Glyphs",
+      "Figma",
+      "Visual Studio Code"
+    ]
+  }
+};
+
 const languageToggle = document.querySelector("#language-toggle");
 const projectsLink = document.querySelector(".topbar-link");
 const aboutPageLabel = document.querySelector(".about-page-label");
 const aboutDescription = document.querySelector(".about-description");
+const aboutLanguages = document.querySelector(".about-languages");
+const aboutSoftware = document.querySelector(".about-software");
 const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 const referrerIsSameSite = document.referrer
   ? new URL(document.referrer).origin === location.origin
@@ -36,6 +87,19 @@ function updateAboutLanguage() {
   languageToggle.setAttribute("aria-pressed", String(isEnglish));
   aboutDescription.querySelectorAll("p").forEach((paragraph, index) => {
     paragraph.textContent = texts[index];
+  });
+
+  const details = ABOUT_DETAILS[currentLanguage];
+  aboutLanguages.setAttribute("aria-label", details.languagesLabel);
+  aboutLanguages.querySelector("h2").textContent = details.languagesTitle;
+  aboutLanguages.querySelectorAll("dl div").forEach((row, index) => {
+    row.querySelector("dt").textContent = details.languages[index][0];
+    row.querySelector("dd").textContent = details.languages[index][1];
+  });
+  aboutSoftware.setAttribute("aria-label", details.softwareLabel);
+  aboutSoftware.querySelector("h2").textContent = details.softwareTitle;
+  aboutSoftware.querySelectorAll("li").forEach((item, index) => {
+    item.textContent = details.software[index];
   });
 }
 

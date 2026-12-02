@@ -228,7 +228,9 @@ document.addEventListener("pointerdown", event => {
 canvas.addEventListener("pointermove", event => {
   if (event.pointerType === "touch") return;        // Finger: kein Hover, siehe click unten
   if (!H || !VG) return;
-  const y = event.clientY - canvas.getBoundingClientRect().top;
+  const rect = canvas.getBoundingClientRect();
+  const canvasPaddingTop = parseFloat(getComputedStyle(canvas).paddingTop) || 0;
+  const y = event.clientY - rect.top - canvasPaddingTop;
   const index = selectedProject >= 0
     ? y >= 0 && y <= H ? selectedProject : -1
     : Math.floor(y / (H + VG));
@@ -245,7 +247,9 @@ canvas.addEventListener("pointerleave", event => {
 });
 canvas.addEventListener("click", event => {
   if (!H) return;
-  const y = event.clientY - canvas.getBoundingClientRect().top;
+  const rect = canvas.getBoundingClientRect();
+  const canvasPaddingTop = parseFloat(getComputedStyle(canvas).paddingTop) || 0;
+  const y = event.clientY - rect.top - canvasPaddingTop;
   if (selectedProject >= 0) {
     if (y >= 0 && y <= H) returnToOverview();
     return;

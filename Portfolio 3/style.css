@@ -131,11 +131,12 @@ main {
     overflow: hidden;
 }
 
-body:not(.project-open) {
+body:not(.project-open):not(.about-body) {
     overflow: hidden;
 }
 
 body.about-body {
+    overflow-x: clip;
     overflow-y: auto;
 }
 
@@ -488,9 +489,10 @@ body.project-grid-visible .project-grid.is-active {
 .about-page {
     display: block;
     height: auto;
-    min-height: 100vh;
+    box-sizing: border-box;
+    min-height: 100svh;
     margin: 0;
-    padding: 84px 0 20px;
+    padding: 84px 0 calc(var(--bottombar-height) + 24px);
     overflow: visible;
 }
 
@@ -498,6 +500,7 @@ body.project-grid-visible .project-grid.is-active {
     display: grid;
     grid-template-columns: repeat(6, minmax(0, 1fr));
     gap: 20px;
+    row-gap: 0;
     margin: 0 20px;
 }
 
@@ -517,6 +520,60 @@ body.project-grid-visible .project-grid.is-active {
 
 .about-description p {
     margin: 0 0 1.5em;
+}
+
+.about-description p:last-child {
+    margin-bottom: 0;
+}
+
+.about-details {
+    --about-details-width: calc(200% + 20px);
+    --about-details-offset-x: 0px;
+    --about-details-column-gap: 20px;
+    --about-details-top-gap: 4em;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: var(--about-details-width);
+    column-gap: var(--about-details-column-gap);
+    margin-top: var(--about-details-top-gap);
+    margin-left: var(--about-details-offset-x);
+    color: #fff;
+    font: 200 14px/1.5 "Roboto Mono", monospace;
+}
+
+.about-details h2 {
+    margin: 0 0 0.5em;
+    font: inherit;
+}
+
+.about-languages {
+    --language-level-gap: 30px;
+}
+
+.about-languages dl {
+    display: grid;
+    grid-template-columns: max-content max-content;
+    column-gap: var(--language-level-gap);
+    margin: 0;
+}
+
+.about-languages dl div,
+.about-software ul {
+    margin: 0;
+}
+
+.about-languages dl div {
+    display: contents;
+}
+
+.about-languages dt,
+.about-languages dd {
+    margin: 0;
+}
+
+.about-software ul {
+    padding: 0;
+    list-style: none;
 }
 
 .about-drawing {
@@ -565,14 +622,34 @@ body.project-grid-visible .project-grid.is-active {
     }
 
     .about-portrait,
-    .about-description {
+    .about-description,
+    .about-details {
         grid-column: 1 / -1;
+    }
+
+    .about-description,
+    .about-details {
+        font-size: 12px;
+    }
+
+    .about-description {
+        margin-top: 3em;
+    }
+
+    .about-details {
+        --about-details-width: 100%;
+        --about-details-offset-x: 0px;
     }
 }
 
 @media (max-width: 420px) {
     .about-grid {
         grid-template-columns: minmax(0, 1fr);
+    }
+
+    .about-details {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 20px;
     }
 }
 
