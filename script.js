@@ -119,6 +119,9 @@ function updateLanguage() {
   aboutLink.textContent = isEnglish ? "About Me" : "Über mich";
   languageToggle.setAttribute("aria-label", isEnglish ? "Switch language to German" : "Sprache zu Englisch wechseln");
   languageToggle.setAttribute("aria-pressed", String(isEnglish));
+  languageToggle.querySelectorAll(".language-option").forEach(option => {
+    option.classList.toggle("is-active", option.dataset.language === currentLanguage);
+  });
   projectInfo.setAttribute("aria-label", isEnglish ? "Project information" : "Projektinformation");
   projectDescription.setAttribute("aria-label", isEnglish ? "Project description" : "Projektbeschreibung");
   descriptionToggle.setAttribute(
@@ -138,8 +141,10 @@ function updateLanguage() {
     : isEnglish ? "Choose a project to read its description." : "Wähle ein Projekt aus, um seine Beschreibung zu lesen.";
 }
 
-languageToggle.addEventListener("click", () => {
-  currentLanguage = currentLanguage === "de" ? "en" : "de";
+languageToggle.addEventListener("click", event => {
+  const option = event.target.closest(".language-option");
+  if (!option || option.dataset.language === currentLanguage) return;
+  currentLanguage = option.dataset.language;
   sessionStorage.setItem("portfolio-language", currentLanguage);
   updateLanguage();
 });
@@ -398,10 +403,7 @@ function aktion(row) {
 function build() {
   W = canvas.parentElement.clientWidth;
   mobil = W < HANDY_BREITE;
-  // Reserviert oben und unten je 24 px Luft und skaliert die Zeilen passend ein.
-  const maxHoehe = Math.max(1, (window.innerHeight - 64 - 48) / (ANZAHL + (ANZAHL - 1) * .2));
-  const gewuenschteHoehe = mobil ? Math.max(60, Math.min(84, W * .2)) : Math.max(22, Math.min(64, W / 16));
-  H = Math.min(gewuenschteHoehe, maxHoehe);
+  H = Math.max(1, canvas.parentElement.clientHeight / (ANZAHL + (ANZAHL - 1) * .2));
   G = H * .3; VG = H * .2;
   // Handy: weniger Kreise pro Zeile, damit es nicht überfüllt wirkt
   kreisMin = mobil ? 1 : 3;

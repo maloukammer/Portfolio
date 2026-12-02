@@ -79,12 +79,27 @@ html::-webkit-scrollbar-thumb {
     transition: color .18s ease;
 }
 
-.bottombar button:hover {
+.language-option {
+    transition: color .18s ease;
+}
+
+.language-option.is-active,
+.language-option:hover {
     color: #919191;
 }
 
 .footer-name {
     margin-left: auto;
+}
+
+a.footer-name {
+    color: inherit;
+    text-decoration: none;
+    transition: color .18s ease;
+}
+
+a.footer-name:hover {
+    color: #919191;
 }
 
 .topbar button { 
@@ -127,12 +142,19 @@ main {
     height: calc(100svh - var(--topbar-height) - var(--bottombar-height));
     min-height: 0;
     margin: var(--topbar-height) 0 0;
-    padding: 24px 0;
+    padding: 0;
     overflow: hidden;
 }
 
 body:not(.project-open):not(.about-body) {
     overflow: hidden;
+}
+
+body:not(.project-open):not(.about-body) main {
+    position: fixed;
+    inset: var(--topbar-height) 0 var(--bottombar-height);
+    height: auto;
+    margin: 0;
 }
 
 body.about-body {
@@ -144,12 +166,11 @@ body.project-open main {
     display: block;
     height: auto;
     min-height: 0;
-    padding-top: 0; 
+    padding: 0 0 24px;
 }
 
 canvas { 
     display: block; 
-    padding-top: 20px;
 }
 
 canvas.is-project-hovered {
@@ -370,8 +391,13 @@ body.project-description-open .project-info-toggle span {
         padding-top: 10px;
         padding-bottom: 50px;
     }
-    canvas {
-        padding-top: 30px;
+
+    body:not(.project-open):not(.about-body) main {
+        inset-block-start: max(var(--topbar-height), 60px);
+    }
+
+    body.project-open main {
+        margin-top: max(var(--topbar-height), 60px);
     }
 
     .bottombar {
@@ -382,6 +408,7 @@ body.project-description-open .project-info-toggle span {
     
     .project-title {
         width: 100%;
+        margin-top: 6px;
         white-space: normal;
         text-align: center;
         font-size: 12px;
@@ -492,7 +519,7 @@ body.project-grid-visible .project-grid.is-active {
     box-sizing: border-box;
     min-height: 100svh;
     margin: 0;
-    padding: 84px 0 calc(var(--bottombar-height) + 24px);
+    padding: var(--topbar-height) 0 calc(var(--bottombar-height) + 24px);
     overflow: visible;
 }
 

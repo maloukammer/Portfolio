@@ -85,6 +85,9 @@ function updateAboutLanguage() {
   aboutPageLabel.textContent = isEnglish ? "About Me" : "Über mich";
   languageToggle.setAttribute("aria-label", isEnglish ? "Switch language to German" : "Sprache zu Englisch wechseln");
   languageToggle.setAttribute("aria-pressed", String(isEnglish));
+  languageToggle.querySelectorAll(".language-option").forEach(option => {
+    option.classList.toggle("is-active", option.dataset.language === currentLanguage);
+  });
   aboutDescription.querySelectorAll("p").forEach((paragraph, index) => {
     paragraph.textContent = texts[index];
   });
@@ -103,8 +106,10 @@ function updateAboutLanguage() {
   });
 }
 
-languageToggle.addEventListener("click", () => {
-  currentLanguage = currentLanguage === "de" ? "en" : "de";
+languageToggle.addEventListener("click", event => {
+  const option = event.target.closest(".language-option");
+  if (!option || option.dataset.language === currentLanguage) return;
+  currentLanguage = option.dataset.language;
   sessionStorage.setItem("portfolio-language", currentLanguage);
   updateAboutLanguage();
 });
