@@ -207,7 +207,6 @@ body.project-open .row-shades {
     bottom: calc(var(--bottombar-height) + 18px);
     display: none;
     align-items: flex-end;
-    gap: var(--gap);
     overflow: hidden;
     border-radius: calc(var(--project-circle-size) / 2);
     background: #000;
@@ -225,7 +224,7 @@ body.project-open .project-info {
     max-height: var(--project-circle-size);
     overflow: hidden;
     scrollbar-width: none;
-    padding: 0;
+    padding-right: 0;
     background: transparent;
     color: #fff;
     opacity: 0;
@@ -251,11 +250,10 @@ body.project-description-open .project-description {
     width: calc(var(--project-info-width) - var(--project-circle-size) - var(--gap));
     max-height: min(60vh, 480px);
     overflow: auto;
-    padding-left: 8px;
-    padding-right: 0;
     opacity: 1;
     visibility: visible;
     transition-delay: 0s;
+    padding-left: 8px;
 }
 
 body.project-description-open .project-description p {
@@ -266,7 +264,7 @@ body.project-description-open .project-description p {
 .project-info-toggle {
     display: grid;
     height: var(--project-circle-size);
-    right:11px;
+    width: var(--project-circle-size);
     flex: none;
     place-items: center;
     box-sizing: border-box;
