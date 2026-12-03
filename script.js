@@ -80,6 +80,104 @@ const shadeLayer = document.querySelector(".row-shades");
 const titleLabel = document.querySelector(".project-title");
 // Alle Projekt-Raster der Seite (pro Projekt ein <section class="project-grid" data-project="NUMMER">)
 const projectGrids = Array.from(document.querySelectorAll(".project-grid"));
+// Bilder und Videoquellen laden kurz vor dem Sichtbereich; Videos spielen erst im Sichtbereich.
+const mediaLoadObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      loadProjectMedia(entry.target);
+      mediaLoadObserver.unobserve(entry.target);
+    });
+  }, { rootMargin: "300px 0px" })
+  : null;
+const videoPlaybackObserver = "IntersectionObserver" in window
+  ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) playProjectVideo(entry.target);
+      else entry.target.pause();
+    });
+  })
+  : null;
+
+function isNearViewport(element, margin = 300) {
+  const bounds = element.getBoundingClientRect();
+  return bounds.bottom >= -margin && bounds.top <= window.innerHeight + margin;
+}
+
+function isInViewport(element) {
+  const bounds = element.getBoundingClientRect();
+  return bounds.bottom > 0 && bounds.top < window.innerHeight;
+}
+
+function playProjectVideo(video) {
+  const playback = video.play();
+  if (playback) {
+    playback.catch(error => {
+      if (error.name !== "AbortError") console.error("Video konnte nicht abgespielt werden:", error);
+    });
+  }
+}
+
+function loadProjectMedia(media) {
+  if (media instanceof HTMLImageElement) {
+    media.src = media.dataset.src;
+    delete media.dataset.src;
+    return;
+  }
+
+  const source = media.querySelector("source[data-src]");
+  if (source) {
+    source.src = source.dataset.src;
+    delete source.dataset.src;
+    media.load();
+  }
+  videoPlaybackObserver?.observe(media);
+}
+
+function refreshProjectMedia() {
+  const activeGrid = projectGrids.find(grid => grid.classList.contains("is-active"));
+  projectGrids.forEach(grid => {
+    grid.querySelectorAll("img, video").forEach(media => {
+      const active = grid === activeGrid;
+      if (!active) {
+        mediaLoadObserver?.unobserve(media);
+        if (media instanceof HTMLVideoElement) {
+          media.pause();
+          videoPlaybackObserver?.unobserve(media);
+        }
+        return;
+      }
+
+      const hasDeferredSource = media instanceof HTMLImageElement
+        ? Boolean(media.dataset.src)
+        : Boolean(media.querySelector("source[data-src]"));
+      if (hasDeferredSource) {
+        if (mediaLoadObserver) mediaLoadObserver.observe(media);
+        else if (isNearViewport(media)) loadProjectMedia(media);
+      } else if (media instanceof HTMLVideoElement && videoPlaybackObserver) {
+        videoPlaybackObserver.observe(media);
+      }
+    });
+  });
+  if (!mediaLoadObserver) syncProjectMediaFallback();
+}
+
+function syncProjectMediaFallback() {
+  const activeGrid = projectGrids.find(grid => grid.classList.contains("is-active"));
+  if (!activeGrid) return;
+  activeGrid.querySelectorAll("img[data-src], video").forEach(media => {
+    if (media instanceof HTMLImageElement) {
+      if (isNearViewport(media)) loadProjectMedia(media);
+    } else if (isInViewport(media)) {
+      const source = media.querySelector("source[data-src]");
+      if (source) loadProjectMedia(media);
+      playProjectVideo(media);
+    } else {
+      media.pause();
+    }
+  });
+}
+
 // Zeigt nur das Raster des gewählten Projekts (hidden = true blendet alle aus)
 function setGridHidden(hidden) {
   projectGrids.forEach(g => {
@@ -87,6 +185,12 @@ function setGridHidden(hidden) {
     g.classList.toggle("is-active", active);
     g.setAttribute("aria-hidden", String(!active));
   });
+  refreshProjectMedia();
+}
+
+if (!mediaLoadObserver) {
+  window.addEventListener("scroll", syncProjectMediaFallback, { passive: true });
+  window.addEventListener("resize", syncProjectMediaFallback);
 }
 const descriptionToggle = document.querySelector(".project-info-toggle");
 const projectInfo = document.querySelector(".project-info");
