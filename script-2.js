@@ -62,6 +62,9 @@ paper.setup(canvas);
 const { Point, Path, CompoundPath, Group, Raster, Size } = paper;
 const R = (a, b) => a + Math.random() * (b - a);
 const shuffle = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const overviewHeightProbe = document.createElement("div");
+overviewHeightProbe.style.cssText = "position:fixed;top:0;left:0;width:0;height:var(--overview-height);visibility:hidden;pointer-events:none;";
+document.body.appendChild(overviewHeightProbe);
 const navigationType = performance.getEntriesByType("navigation")[0]?.type;
 const referrerIsSameSite = document.referrer
   ? new URL(document.referrer).origin === location.origin
@@ -507,7 +510,7 @@ function aktion(row) {
 function build() {
   W = canvas.parentElement.clientWidth;
   mobil = W < HANDY_BREITE;
-  H = Math.max(1, canvas.parentElement.clientHeight / (ANZAHL + (ANZAHL - 1) * .2));
+  H = Math.max(1, overviewHeightProbe.getBoundingClientRect().height / (ANZAHL + (ANZAHL - 1) * .2));
   G = H * .3; VG = H * .2;
   // Handy: weniger Kreise pro Zeile, damit es nicht überfüllt wirkt
   kreisMin = mobil ? 1 : 3;
@@ -659,4 +662,12 @@ paper.view.onFrame = e => {
 img = new Image();
 img.onload = build;
 img.src = BILD;
-let timer; addEventListener("resize", () => { clearTimeout(timer); timer = setTimeout(() => img.complete && build(), 150); });
+let timer; addEventListener("resize", () => {
+  clearTimeout(timer);
+  timer = setTimeout(() => {
+    if (!img.complete) return;
+    const width = canvas.parentElement.clientWidth;
+    const height = overviewHeightProbe.getBoundingClientRect().height / (ANZAHL + (ANZAHL - 1) * .2);
+    if (Math.abs(width - W) > .5 || Math.abs(height - H) > .5) build();
+  }, 150);
+});

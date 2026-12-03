@@ -89,6 +89,7 @@ Dateinamen: Kleinbuchstaben, Bindestriche, keine Leerzeichen, keine Umlaute.
 - Semantische Elemente: `header`, `nav`, `main`, `section`, `article`, `footer`.
 - Header, Navigation und Footer stehen in jeder HTML-Datei als Kopie. Ändert sich einer davon, zieh die Änderung auf allen Seiten nach und sag das ausdrücklich.
 - Bilder: immer `alt`, `width` und `height`. `loading="lazy"` für alle Bilder ausser dem ersten sichtbaren. `srcset` einsetzen und erklären, wenn ein Bild in sehr unterschiedlichen Grössen erscheint.
+- Bei Änderungen an versionierten CSS- oder JavaScript-Dateien erhöhst du die Zahl im Dateinamen um eins und aktualisierst alle HTML-Verweise im Projekt. Prüfe, dass die referenzierten Dateien tatsächlich existieren.
 
 ## CSS
 
