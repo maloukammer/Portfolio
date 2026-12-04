@@ -70,6 +70,15 @@ html::-webkit-scrollbar-thumb {
     justify-content: flex-start;
 }
 
+.about-body .bottombar {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.about-body .bottombar button {
+    justify-self: start;
+}
+
 .bottombar button {
     padding: 0;
     border: 0;
@@ -91,6 +100,23 @@ html::-webkit-scrollbar-thumb {
 
 .footer-name {
     margin-left: auto;
+}
+
+.footer-name--center {
+    position: static;
+    margin-left: 0;
+    transform: none;
+    text-align: center;
+}
+
+.about-body .footer-name {
+    min-width: 0;
+    margin-left: 0;
+    overflow-wrap: anywhere;
+}
+
+.about-body .footer-name:not(.footer-name--center) {
+    text-align: right;
 }
 
 a.footer-name {
